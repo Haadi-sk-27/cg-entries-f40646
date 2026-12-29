@@ -37,9 +37,12 @@ button,input,select{font:inherit;color:inherit}
 
 /* ---------- header ---------- */
 .top{background:var(--spruce-deep);color:#fff;padding:40px clamp(16px,4vw,56px) 28px}
-.top h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,5.2vw,4rem);line-height:1;letter-spacing:-.025em;margin:0 0 14px;max-width:16ch}
+.top h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,5.2vw,4rem);line-height:1;letter-spacing:-.025em;margin:0 0 14px;max-width:16ch;padding-right:0}
+@media (max-width:760px){.lock{position:static;margin:0 0 18px}}
 .top .sum{margin:0;font-size:1.1rem;color:#CFE0D7;max-width:60ch}
 .top .sum b{color:#fff;font-weight:600}
+.top{position:relative}
+.lock{position:absolute;top:20px;right:clamp(16px,4vw,56px);padding:8px 14px;border-radius:999px;border:1px solid #3B6B56;background:transparent;color:#fff;font-weight:500;cursor:pointer}
 .notice{margin:18px 0 0;font-size:.92rem;color:#F3C9C9;max-width:70ch}
 
 .bar{position:sticky;top:0;z-index:5;background:rgba(245,248,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px clamp(16px,4vw,56px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -53,7 +56,7 @@ button,input,select{font:inherit;color:inherit}
 /* ---------- people ---------- */
 main{padding:0 clamp(16px,4vw,56px) 80px}
 .person{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line)}
-.who{position:sticky;top:76px;align-self:start}
+.who{position:sticky;top:calc(var(--bar-h,64px) + 16px);align-self:start}
 .who h2{font-family:var(--display);font-weight:600;font-size:1.6rem;line-height:1.1;letter-spacing:-.01em;margin:0 0 6px;overflow-wrap:anywhere}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
 .mail a{color:var(--spruce);font-weight:500;overflow-wrap:anywhere;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -118,9 +121,10 @@ dialog::backdrop{background:#0A1611}
 
 <div id="app" class="hide">
   <header class="top">
+    <button type="button" class="lock" id="lock">Lock this browser</button>
     <h1>Christmas Morning Contest entries</h1>
     <p class="sum" id="sum"></p>
-    <p class="notice">Team use only. This page shows customers' email addresses, so please don't forward the link or the password outside the team.</p>
+    <p class="notice">Team use only. This page shows customers' email addresses, so please don't forward the link or the password outside the team. This browser remembers the password; on a shared computer, press Lock this browser when you finish.</p>
   </header>
   <div class="bar">
     <input type="search" id="q" placeholder="Search a name or email" aria-label="Search a name or email">
@@ -145,7 +149,7 @@ dialog::backdrop{background:#0A1611}
   <div class="view">
     <div class="view-top">
       <div class="t"><div class="n" id="vName"></div><div class="m" id="vMeta"></div></div>
-      <button type="button" id="vSave">Download</button>
+      <button type="button" id="vSave" title="A web-sized copy (up to 720p). The full-quality originals are kept separately.">Download web copy</button>
       <button type="button" id="vClose">Close</button>
     </div>
     <div class="stage" id="stage"></div>
@@ -289,10 +293,25 @@ dialog::backdrop{background:#0A1611}
     var t = DATA.totals;
     var sum = document.getElementById("sum");
     sum.textContent = "";
-    [[plural(t.entries,"entry","entries"), true], [" from ", false], [plural(t.people,"person","people"), true],
-     [". ", false], [plural(t.videos,"video","videos"), true], [" and ", false], [plural(t.photos,"photo","photos"), true],
-     [". Everyone ticked the box agreeing that Climber's Gift can share their videos and photos.", false]]
-     .forEach(function(p){ sum.appendChild(p[1] ? el("b", null, p[0]) : document.createTextNode(p[0])); });
+    var parts = [[plural(t.entries,"entry","entries"), true], [" from ", false], [plural(t.people,"person","people"), true],
+     [". ", false], [plural(t.videos,"video","videos"), true], [" and ", false], [plural(t.photos,"photo","photos"), true]];
+    if(t.repeats) parts.push([" (" + t.uploads + " uploads; " + plural(t.repeats,"was an exact repeat","were exact repeats") + ", shown once)", false]);
+    parts.push([". Latest entry: " + fmtDate.format(new Date(t.latest)) + ". ", false]);
+    parts.push([t.withoutConsent ? plural(t.withoutConsent,"person","people") + " did not tick the box agreeing that Climber's Gift can share their videos and photos; they are marked below."
+      : "Everyone ticked the box agreeing that Climber's Gift can share their videos and photos.", false]);
+    parts.forEach(function(p){ sum.appendChild(p[1] ? el("b", null, p[0]) : document.createTextNode(p[0])); });
+    var bar = document.querySelector(".bar");
+    var setBar = function(){ document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px"); };
+    if("ResizeObserver" in window) new ResizeObserver(setBar).observe(bar);
+    setBar();
+    document.getElementById("lock").addEventListener("click", function(){
+      try{ localStorage.removeItem(KEY); }catch(e){}
+      var done = function(){ location.reload(); };
+      try{
+        if(navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage("key-changed");
+        var d = indexedDB.deleteDatabase("xmas-gallery"); d.onsuccess = d.onerror = d.onblocked = done;
+      }catch(e){ done(); }
+    });
     document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value.toLowerCase().trim(); render(); });
     document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
     document.getElementById("seg").addEventListener("click", function(e){
@@ -383,7 +402,7 @@ dialog::backdrop{background:#0A1611}
 
   /* ---------- viewer ---------- */
   var dlg = document.getElementById("dlg"), stage = document.getElementById("stage");
-  var cur = {p:null, i:0}, turn = 0, liveVideoUrl = null;
+  var cur = {p:null, i:0}, turn = 0, liveVideoUrl = null, SAVE = "Download web copy";
   function clearStage(){
     turn++;
     var v = stage.querySelector("video"); if(v){ v.pause(); v.removeAttribute("src"); v.load(); }
@@ -417,16 +436,17 @@ dialog::backdrop{background:#0A1611}
     document.getElementById("vName").textContent = p.name;
     document.getElementById("vMeta").textContent = p.email + "  |  " + m.name + (m.kind === "video" ? "  |  " + dur(m.dur) : "");
     document.getElementById("vPos").textContent = (cur.i+1) + " of " + p.media.length;
-    var sv = document.getElementById("vSave"); sv.textContent = "Download"; sv.disabled = false;
+    var sv = document.getElementById("vSave"); sv.textContent = SAVE; sv.disabled = false;
     document.getElementById("vPrev").disabled = cur.i === 0;
     document.getElementById("vNext").disabled = cur.i === p.media.length - 1;
   }
   document.getElementById("vSave").addEventListener("click", function(){
     var sv = this, mine = turn, m = cur.p.media[cur.i];
+    var who = (cur.p.name || "entry").replace(/[^A-Za-z0-9 _-]+/g, "").trim().slice(0, 40) || "entry";
     sv.disabled = true; sv.textContent = "Downloading…";
     openFile(m, "file", function(f){ if(mine === turn) sv.textContent = "Downloading " + Math.round(f*100) + "%"; }).then(function(b){
       var a = document.createElement("a"), u = URL.createObjectURL(b);
-      a.href = u; a.download = m.name.replace(/\.[^.]*$/, "") + (m.kind === "video" ? ".mp4" : ".jpg");
+      a.href = u; a.download = who + " - " + m.name.replace(/\.[^.]*$/, "") + (m.kind === "video" ? ".mp4" : ".jpg");
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 60000);
       if(mine === turn){ sv.textContent = "Downloaded"; sv.disabled = false; }
     }, function(){ if(mine === turn){ sv.textContent = "Download failed, try again"; sv.disabled = false; } });
