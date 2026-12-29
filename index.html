@@ -1,1 +1,441 @@
-<!doctype html><meta name="robots" content="noindex"><title></title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Christmas Morning Contest entries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --snow:#F5F8F6; --paper:#FFFFFF; --ink:#13201A; --spruce:#17503A; --spruce-deep:#0E3626;
+  --holly:#C2272D; --moss:#5C6B63; --line:#D9E2DD; --frost:#E9F0EC;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--snow);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--holly);outline-offset:2px;border-radius:4px}
+.hide{display:none!important}
+
+/* ---------- gate ---------- */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--spruce-deep);color:#fff}
+.gate-box{width:min(440px,100%)}
+.gate h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,2.75rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+.gate p{margin:0 0 24px;color:#CFE0D7}
+.gate label{display:block;font-weight:600;margin-bottom:8px}
+.gate-row{display:flex;gap:8px}
+.gate input{flex:1;min-width:0;padding:14px 16px;border-radius:10px;border:2px solid transparent;background:#fff;color:var(--ink);font-size:1.05rem}
+.gate button{padding:14px 20px;border-radius:10px;border:0;background:var(--holly);color:#fff;font-weight:600;cursor:pointer}
+.gate button:disabled{opacity:.6;cursor:progress}
+.gate-msg{min-height:1.5em;margin-top:12px;color:#FFD9D9;font-weight:500}
+
+/* ---------- header ---------- */
+.top{background:var(--spruce-deep);color:#fff;padding:40px clamp(16px,4vw,56px) 28px}
+.top h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,5.2vw,4rem);line-height:1;letter-spacing:-.025em;margin:0 0 14px;max-width:16ch}
+.top .sum{margin:0;font-size:1.1rem;color:#CFE0D7;max-width:60ch}
+.top .sum b{color:#fff;font-weight:600}
+.notice{margin:18px 0 0;font-size:.92rem;color:#F3C9C9;max-width:70ch}
+
+.bar{position:sticky;top:0;z-index:5;background:rgba(245,248,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px clamp(16px,4vw,56px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar input[type=search]{flex:1 1 240px;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--spruce);border-color:var(--spruce);color:#fff}
+.bar select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.count{margin-left:auto;color:var(--moss);font-size:.95rem;white-space:nowrap}
+
+/* ---------- people ---------- */
+main{padding:0 clamp(16px,4vw,56px) 80px}
+.person{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line)}
+.who{position:sticky;top:76px;align-self:start}
+.who h2{font-family:var(--display);font-weight:600;font-size:1.6rem;line-height:1.1;letter-spacing:-.01em;margin:0 0 6px;overflow-wrap:anywhere}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.mail a{color:var(--spruce);font-weight:500;overflow-wrap:anywhere;text-decoration-thickness:1px;text-underline-offset:3px}
+.copy{padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:.82rem;cursor:pointer}
+.facts{margin:0;padding:0;list-style:none;color:var(--moss);font-size:.93rem}
+.facts li{margin:0 0 4px}
+.facts .warn{color:var(--holly);font-weight:500}
+.aka{color:var(--moss);font-size:.93rem;margin:-2px 0 8px}
+
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;align-content:start}
+.tile{position:relative;display:block;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--frost);cursor:pointer;aspect-ratio:3/4;width:100%}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:0}
+.tile img.on{opacity:1}
+.tile .kind{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:rgba(14,54,38,.86);color:#fff;font-size:.8rem;font-weight:500}
+.tile .play{width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff}
+.tile .twice{position:absolute;right:8px;top:8px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.75rem;font-weight:500}
+.tile:hover img{transform:scale(1.03)}
+.tile img{transition:transform .25s ease}
+@media (prefers-reduced-motion:reduce){.tile img{transition:none}.tile:hover img{transform:none}}
+
+.empty{padding:60px 0;color:var(--moss);font-size:1.1rem}
+
+/* ---------- viewer ---------- */
+dialog{border:0;padding:0;background:#0A1611;color:#fff;width:100vw;height:100vh;max-width:100vw;max-height:100vh}
+dialog::backdrop{background:#0A1611}
+.view{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+.view-top{display:flex;align-items:flex-start;gap:16px;padding:14px 18px}
+.view-top .t{flex:1;min-width:0}
+.view-top .n{font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.2;overflow-wrap:anywhere}
+.view-top .m{color:#B9CBC2;font-size:.92rem;overflow-wrap:anywhere}
+.view button,.view a.btn{padding:9px 14px;border-radius:10px;border:1px solid #33463D;background:#14261E;color:#fff;cursor:pointer;text-decoration:none;font-weight:500;font-size:.95rem;white-space:nowrap}
+.stage{min-height:0;min-width:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:0 12px;overflow:hidden}
+.stage>*{grid-area:1/1}
+.stage video,.stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;background:#000}
+.stage .note{color:#B9CBC2;font-size:1.05rem;text-align:center;padding:24px}
+.view-nav{display:flex;justify-content:center;align-items:center;gap:14px;padding:14px}
+.view-nav .pos{color:#B9CBC2;min-width:5ch;text-align:center}
+
+@media (max-width:760px){
+  .person{grid-template-columns:1fr;gap:16px;padding:24px 0}
+  .who{position:static}
+  .strip{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .count{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <form class="gate-box" id="gateForm">
+    <h1>Christmas Morning Contest entries</h1>
+    <p>For the Climber's Gift team only. Enter the team password to see the entries.</p>
+    <label for="pw">Team password</label>
+    <div class="gate-row">
+      <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+      <button id="go" type="submit">Open entries</button>
+    </div>
+    <div class="gate-msg" id="gateMsg" role="alert"></div>
+  </form>
+</div>
+
+<div id="app" class="hide">
+  <header class="top">
+    <h1>Christmas Morning Contest entries</h1>
+    <p class="sum" id="sum"></p>
+    <p class="notice">Team use only. This page shows customers' email addresses, so please don't forward the link or the password outside the team.</p>
+  </header>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search a name or email" aria-label="Search a name or email">
+    <div class="seg" id="seg" role="group" aria-label="Show">
+      <button type="button" data-f="all" aria-pressed="true">Everyone</button>
+      <button type="button" data-f="video" aria-pressed="false">Sent a video</button>
+      <button type="button" data-f="photo" aria-pressed="false">Photos only</button>
+      <button type="button" data-f="multi" aria-pressed="false">Entered more than once</button>
+    </div>
+    <select id="sort" aria-label="Sort">
+      <option value="new">Newest first</option>
+      <option value="old">Oldest first</option>
+      <option value="name">Name A to Z</option>
+      <option value="files">Most files first</option>
+    </select>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+  <main id="list"></main>
+</div>
+
+<dialog id="dlg" aria-label="Viewer">
+  <div class="view">
+    <div class="view-top">
+      <div class="t"><div class="n" id="vName"></div><div class="m" id="vMeta"></div></div>
+      <button type="button" id="vSave">Download</button>
+      <button type="button" id="vClose">Close</button>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="view-nav">
+      <button type="button" id="vPrev">Previous</button>
+      <span class="pos" id="vPos"></span>
+      <button type="button" id="vNext">Next</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "xmas-entries-pass";
+  var gate = document.getElementById("gate"), app = document.getElementById("app");
+  var form = document.getElementById("gateForm"), pw = document.getElementById("pw");
+  var msg = document.getElementById("gateMsg"), go = document.getElementById("go");
+  var DATA = null, blobPromise = null;
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+
+  function getBlob(){
+    if(!blobPromise){
+      blobPromise = fetch("data.enc", {cache:"no-store"}).then(function(r){
+        if(!r.ok) throw new Error("load");
+        return r.arrayBuffer();
+      });
+    }
+    return blobPromise;
+  }
+
+  async function unlock(pass){
+    var buf = new Uint8Array(await getBlob());
+    var salt = buf.slice(0,16), iv = buf.slice(16,28), body = buf.slice(28);
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:salt, iterations:400000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    var plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:iv}, key, body);
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  async function tryOpen(pass, quiet){
+    go.disabled = true; msg.textContent = quiet ? "" : "Opening…";
+    try{
+      DATA = await unlock(pass.trim());
+      await setMediaKey();
+      try{ localStorage.setItem(KEY, pass.trim()); }catch(e){}
+      gate.classList.add("hide"); app.classList.remove("hide");
+      start();
+    }catch(e){
+      try{ localStorage.removeItem(KEY); }catch(e2){}
+      if(e && e.message === "load") msg.textContent = "The entries couldn't be loaded. Check your connection and reload the page.";
+      else msg.textContent = quiet ? "" : "That password didn't work. Check it and try again.";
+    }finally{ go.disabled = false; }
+  }
+
+  form.addEventListener("submit", function(ev){ ev.preventDefault(); tryOpen(pw.value, false); });
+
+  // a link can carry the password after the # so the team opens it in one click
+  function passFromLink(){
+    if(location.hash.indexOf("#k=") !== 0) return null;
+    var p = decodeURIComponent(location.hash.slice(3));
+    history.replaceState(null, "", location.pathname + location.search);
+    return p;
+  }
+  var fromLink = passFromLink();
+  var saved = null; try{ saved = localStorage.getItem(KEY); }catch(e){}
+  if(fromLink) tryOpen(fromLink, false); else if(saved) tryOpen(saved, true);
+  window.addEventListener("hashchange", function(){ var p = passFromLink(); if(p && !DATA) tryOpen(p, false); });
+
+  /* ---------- locked photos and videos ---------- */
+  // Every photo and video is stored locked. The key to open them arrives inside the
+  // entries list, which only opens with the team password.
+  var MKEY = null, urls = new Map(), canStream = !/[?&]nostream\b/.test(location.search);
+  if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
+
+  function fromB64(s){ var b = atob(s), a = new Uint8Array(b.length); for(var i=0;i<b.length;i++) a[i] = b.charCodeAt(i); return a; }
+  function counter(ivHex){ var c = new Uint8Array(16); for(var i=0;i<8;i++) c[i] = parseInt(ivHex.substr(i*2,2),16); return c; }
+
+  async function setMediaKey(){
+    MKEY = await crypto.subtle.importKey("raw", fromB64(DATA.k), "AES-CTR", false, ["decrypt"]);
+    try{
+      await new Promise(function(res, rej){
+        var o = indexedDB.open("xmas-gallery", 1);
+        o.onupgradeneeded = function(){ o.result.createObjectStore("k"); };
+        o.onerror = function(){ rej(o.error); };
+        o.onsuccess = function(){
+          var tx = o.result.transaction("k", "readwrite"); tx.objectStore("k").put(MKEY, "media");
+          tx.oncomplete = res; tx.onerror = function(){ rej(tx.error); };
+        };
+      });
+      if(navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage("key-changed");
+    }catch(e){ canStream = false; }
+  }
+
+  // fetch a locked file whole and unlock it; onPart gets a 0..1 fraction while it loads
+  async function openFile(m, which, onPart){
+    var name = which === "poster" ? m.poster : m.file, iv = which === "poster" ? m.piv : m.fiv;
+    var r = await fetch(DATA.bases[which === "poster" ? m.pb : m.b] + name);
+    if(!r.ok) throw new Error("load");
+    var total = Number(r.headers.get("content-length")) || (which === "file" ? m.bytes : 0), buf;
+    if(r.body && onPart && total){
+      var reader = r.body.getReader(), parts = [], got = 0;
+      for(;;){ var step = await reader.read(); if(step.done) break; parts.push(step.value); got += step.value.length; onPart(Math.min(1, got/total)); }
+      buf = new Uint8Array(got); var at = 0; parts.forEach(function(p){ buf.set(p, at); at += p.length; });
+    }else buf = new Uint8Array(await r.arrayBuffer());
+    var out = await crypto.subtle.decrypt({name:"AES-CTR", counter:counter(iv), length:64}, MKEY, buf);
+    return new Blob([out], {type: which === "file" && m.kind === "video" ? "video/mp4" : "image/jpeg"});
+  }
+  // small pictures and photos are kept once opened; videos are not (they are big)
+  function pictureUrl(m, which){
+    var id = (which === "poster" ? m.poster : m.file);
+    if(!urls.has(id)) urls.set(id, openFile(m, which).then(function(b){ return URL.createObjectURL(b); }, function(e){ urls.delete(id); throw e; }));
+    return urls.get(id);
+  }
+  function streamReady(){ return canStream && navigator.serviceWorker && navigator.serviceWorker.controller; }
+  function streamUrl(m){ return "__v/" + m.file + "?b=" + m.b + "&iv=" + m.fiv + "&n=" + m.bytes; }
+
+  var lazy = ("IntersectionObserver" in window) ? new IntersectionObserver(function(list){
+    list.forEach(function(en){ if(en.isIntersecting){ lazy.unobserve(en.target); fillTile(en.target); } });
+  }, {rootMargin:"600px 0px"}) : null;
+  var tileMedia = new WeakMap();
+  function fillTile(img){
+    pictureUrl(tileMedia.get(img), "poster").then(function(u){ img.src = u; img.classList.add("on"); }, function(){});
+  }
+
+  /* ---------- gallery ---------- */
+  var state = {q:"", f:"all", sort:"new"};
+  var fmtDate = new Intl.DateTimeFormat(undefined, {weekday:"short", day:"numeric", month:"short", hour:"numeric", minute:"2-digit", timeZoneName:"short"});
+
+  function dur(s){ s = Math.round(s); var m = Math.floor(s/60), r = s%60; return m + ":" + (r<10?"0":"") + r; }
+  function plural(n, one, many){ return n + " " + (n === 1 ? one : many); }
+
+  function start(){
+    var t = DATA.totals;
+    var sum = document.getElementById("sum");
+    sum.textContent = "";
+    [[plural(t.entries,"entry","entries"), true], [" from ", false], [plural(t.people,"person","people"), true],
+     [". ", false], [plural(t.videos,"video","videos"), true], [" and ", false], [plural(t.photos,"photo","photos"), true],
+     [". Everyone ticked the box agreeing that Climber's Gift can share their videos and photos.", false]]
+     .forEach(function(p){ sum.appendChild(p[1] ? el("b", null, p[0]) : document.createTextNode(p[0])); });
+    document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value.toLowerCase().trim(); render(); });
+    document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+    document.getElementById("seg").addEventListener("click", function(e){
+      var b = e.target.closest("button"); if(!b) return;
+      state.f = b.dataset.f;
+      Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+    render();
+  }
+
+  function visible(){
+    var list = DATA.people.filter(function(p){
+      if(state.q && (p.name + " " + p.email + " " + (p.otherNames||[]).join(" ")).toLowerCase().indexOf(state.q) < 0) return false;
+      var hasVideo = p.media.some(function(m){ return m.kind === "video"; });
+      if(state.f === "video" && !hasVideo) return false;
+      if(state.f === "photo" && hasVideo) return false;
+      if(state.f === "multi" && p.entries.length < 2) return false;
+      return true;
+    });
+    var last = function(p){ return p.entries[p.entries.length-1].at; };
+    var first = function(p){ return p.entries[0].at; };
+    if(state.sort === "new") list.sort(function(a,b){ return last(b).localeCompare(last(a)); });
+    if(state.sort === "old") list.sort(function(a,b){ return first(a).localeCompare(first(b)); });
+    if(state.sort === "name") list.sort(function(a,b){ return a.name.localeCompare(b.name, undefined, {sensitivity:"base"}); });
+    if(state.sort === "files") list.sort(function(a,b){ return b.media.length - a.media.length || last(b).localeCompare(last(a)); });
+    return list;
+  }
+
+  function render(){
+    var root = document.getElementById("list"); root.textContent = "";
+    var list = visible();
+    document.getElementById("count").textContent = "Showing " + list.length + " of " + DATA.people.length + " people";
+    if(!list.length){ root.appendChild(el("p", "empty", "Nobody matches that. Clear the search or pick Everyone.")); return; }
+    var frag = document.createDocumentFragment();
+    list.forEach(function(p){ frag.appendChild(personRow(p)); });
+    root.appendChild(frag);
+  }
+
+  function personRow(p){
+    var row = el("section", "person");
+    var who = el("div", "who");
+    who.appendChild(el("h2", null, p.name || "(no name given)"));
+    if(p.otherNames && p.otherNames.length) who.appendChild(el("p", "aka", "Also entered as " + p.otherNames.join(", ")));
+    var mail = el("p", "mail");
+    var a = el("a", null, p.email); a.href = "mailto:" + encodeURIComponent(p.email).replace(/%40/g,"@");
+    mail.appendChild(a);
+    var cp = el("button", "copy", "Copy"); cp.type = "button"; cp.setAttribute("aria-label", "Copy email address of " + p.name);
+    cp.addEventListener("click", function(){
+      navigator.clipboard.writeText(p.email).then(function(){ cp.textContent = "Copied"; setTimeout(function(){ cp.textContent = "Copy"; }, 1500); },
+        function(){ cp.textContent = "Couldn't copy"; });
+    });
+    mail.appendChild(cp);
+    who.appendChild(mail);
+    var facts = el("ul", "facts");
+    if(!p.emailOk) facts.appendChild(el("li", "warn", "This email looks mistyped, exactly as they entered it."));
+    var v = p.media.filter(function(m){ return m.kind === "video"; }).length, ph = p.media.length - v;
+    var parts = []; if(v) parts.push(plural(v,"video","videos")); if(ph) parts.push(plural(ph,"photo","photos"));
+    facts.appendChild(el("li", null, parts.join(" and ")));
+    p.entries.forEach(function(e, i){
+      var li = el("li", null, (p.entries.length > 1 ? "Entry " + (i+1) + ": " : "Entered ") + fmtDate.format(new Date(e.at)));
+      li.title = e.at.replace("T"," ").replace(".000Z"," UTC");
+      facts.appendChild(li);
+    });
+    facts.appendChild(el("li", null, p.entries.every(function(e){ return e.consent; }) ? "Agreed to sharing and the prize draw" : "Did not tick the sharing box on every entry"));
+    who.appendChild(facts);
+    row.appendChild(who);
+
+    var strip = el("div", "strip");
+    p.media.forEach(function(m, i){
+      var b = el("button", "tile"); b.type = "button";
+      b.setAttribute("aria-label", (m.kind === "video" ? "Play video " : "Open photo ") + m.name + " from " + p.name);
+      var img = el("img"); img.decoding = "async"; img.alt = ""; tileMedia.set(img, m);
+      if(lazy) lazy.observe(img); else fillTile(img);
+      if(m.w && m.h) b.style.aspectRatio = m.w >= m.h ? "4 / 3" : "3 / 4";
+      b.appendChild(img);
+      var k = el("span", "kind");
+      if(m.kind === "video"){ k.appendChild(el("span", "play")); k.appendChild(document.createTextNode(dur(m.dur))); }
+      else k.textContent = "Photo";
+      b.appendChild(k);
+      if(m.times > 1) b.appendChild(el("span", "twice", "Sent " + m.times + " times"));
+      b.addEventListener("click", function(){ openViewer(p, i); });
+      strip.appendChild(b);
+    });
+    row.appendChild(strip);
+    return row;
+  }
+
+  /* ---------- viewer ---------- */
+  var dlg = document.getElementById("dlg"), stage = document.getElementById("stage");
+  var cur = {p:null, i:0}, turn = 0, liveVideoUrl = null;
+  function clearStage(){
+    turn++;
+    var v = stage.querySelector("video"); if(v){ v.pause(); v.removeAttribute("src"); v.load(); }
+    stage.textContent = "";
+    if(liveVideoUrl){ URL.revokeObjectURL(liveVideoUrl); liveVideoUrl = null; }
+  }
+  function show(){
+    clearStage();
+    var mine = turn, p = cur.p, m = p.media[cur.i];
+    if(m.kind === "video"){
+      var v = el("video"); v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = "auto";
+      pictureUrl(m, "poster").then(function(u){ if(mine === turn && !v.currentTime) v.poster = u; }, function(){});
+      stage.appendChild(v);
+      var whole = function(){
+        var note = el("p", "note", "Loading video…"); stage.appendChild(note);
+        openFile(m, "file", function(f){ note.textContent = "Loading video… " + Math.round(f*100) + "%"; }).then(function(b){
+          if(mine !== turn) return;
+          liveVideoUrl = URL.createObjectURL(b); note.remove(); v.src = liveVideoUrl; v.play().catch(function(){});
+        }, function(){ if(mine === turn) note.textContent = "This video couldn't be loaded. Check your connection and open it again."; });
+      };
+      if(streamReady()){
+        v.addEventListener("error", function(){ if(mine !== turn || liveVideoUrl) return; canStream = false; v.removeAttribute("src"); whole(); }, {once:true});
+        v.src = streamUrl(m);
+      }else whole();
+    }else{
+      var img = el("img"); img.alt = "Photo from " + p.name; stage.appendChild(img);
+      pictureUrl(m, "poster").then(function(u){ if(mine === turn && !img.src) img.src = u; }, function(){});
+      pictureUrl(m, "file").then(function(u){ if(mine === turn) img.src = u; },
+        function(){ if(mine === turn){ stage.appendChild(el("p", "note", "This photo couldn't be loaded. Check your connection and open it again.")); } });
+    }
+    document.getElementById("vName").textContent = p.name;
+    document.getElementById("vMeta").textContent = p.email + "  |  " + m.name + (m.kind === "video" ? "  |  " + dur(m.dur) : "");
+    document.getElementById("vPos").textContent = (cur.i+1) + " of " + p.media.length;
+    var sv = document.getElementById("vSave"); sv.textContent = "Download"; sv.disabled = false;
+    document.getElementById("vPrev").disabled = cur.i === 0;
+    document.getElementById("vNext").disabled = cur.i === p.media.length - 1;
+  }
+  document.getElementById("vSave").addEventListener("click", function(){
+    var sv = this, mine = turn, m = cur.p.media[cur.i];
+    sv.disabled = true; sv.textContent = "Downloading…";
+    openFile(m, "file", function(f){ if(mine === turn) sv.textContent = "Downloading " + Math.round(f*100) + "%"; }).then(function(b){
+      var a = document.createElement("a"), u = URL.createObjectURL(b);
+      a.href = u; a.download = m.name.replace(/\.[^.]*$/, "") + (m.kind === "video" ? ".mp4" : ".jpg");
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 60000);
+      if(mine === turn){ sv.textContent = "Downloaded"; sv.disabled = false; }
+    }, function(){ if(mine === turn){ sv.textContent = "Download failed, try again"; sv.disabled = false; } });
+  });
+  function openViewer(p, i){ cur.p = p; cur.i = i; show(); if(!dlg.open) dlg.showModal(); }
+  function step(d){ var n = cur.i + d; if(!cur.p || n < 0 || n >= cur.p.media.length) return; cur.i = n; show(); }
+  document.getElementById("vPrev").addEventListener("click", function(){ step(-1); });
+  document.getElementById("vNext").addEventListener("click", function(){ step(1); });
+  document.getElementById("vClose").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("close", clearStage);
+  dlg.addEventListener("keydown", function(e){
+    if(e.target && e.target.tagName === "VIDEO") return;
+    if(e.key === "ArrowLeft") step(-1);
+    if(e.key === "ArrowRight") step(1);
+  });
+})();
+</script>
+</body>
+</html>
