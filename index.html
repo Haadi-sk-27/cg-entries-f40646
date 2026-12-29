@@ -252,7 +252,7 @@ dialog::backdrop{background:#0A1611}
     var name = which === "poster" ? m.poster : m.file, iv = which === "poster" ? m.piv : m.fiv;
     var r = await fetch(DATA.bases[which === "poster" ? m.pb : m.b] + name);
     if(!r.ok) throw new Error("load");
-    var total = Number(r.headers.get("content-length")) || (which === "file" ? m.bytes : 0), buf;
+    var total = which === "file" ? m.bytes : 0, buf;
     if(r.body && onPart && total){
       var reader = r.body.getReader(), parts = [], got = 0;
       for(;;){ var step = await reader.read(); if(step.done) break; parts.push(step.value); got += step.value.length; onPart(Math.min(1, got/total)); }
