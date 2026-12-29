@@ -95,6 +95,7 @@ dialog::backdrop{background:#0A1611}
 @media (max-width:760px){
   .person{grid-template-columns:1fr;gap:16px;padding:24px 0}
   .who{position:static}
+  .bar{position:static}
   .strip{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
   .count{margin-left:0;width:100%}
 }
@@ -172,7 +173,7 @@ dialog::backdrop{background:#0A1611}
       blobPromise = fetch("data.enc", {cache:"no-store"}).then(function(r){
         if(!r.ok) throw new Error("load");
         return r.arrayBuffer();
-      });
+      }).catch(function(){ blobPromise = null; throw new Error("load"); });
     }
     return blobPromise;
   }
@@ -186,7 +187,10 @@ dialog::backdrop{background:#0A1611}
     return JSON.parse(new TextDecoder().decode(plain));
   }
 
+  var opening = false;
   async function tryOpen(pass, quiet){
+    if(DATA || opening) return;
+    opening = true;
     go.disabled = true; msg.textContent = quiet ? "" : "Opening…";
     try{
       DATA = await unlock(pass.trim());
@@ -195,10 +199,13 @@ dialog::backdrop{background:#0A1611}
       gate.classList.add("hide"); app.classList.remove("hide");
       start();
     }catch(e){
-      try{ localStorage.removeItem(KEY); }catch(e2){}
+      DATA = null;
       if(e && e.message === "load") msg.textContent = "The entries couldn't be loaded. Check your connection and reload the page.";
-      else msg.textContent = quiet ? "" : "That password didn't work. Check it and try again.";
-    }finally{ go.disabled = false; }
+      else{
+        try{ localStorage.removeItem(KEY); }catch(e2){}
+        msg.textContent = quiet ? "" : "That password didn't work. Check it and try again.";
+      }
+    }finally{ go.disabled = false; opening = false; }
   }
 
   form.addEventListener("submit", function(ev){ ev.preventDefault(); tryOpen(pw.value, false); });
@@ -429,7 +436,7 @@ dialog::backdrop{background:#0A1611}
   document.getElementById("vPrev").addEventListener("click", function(){ step(-1); });
   document.getElementById("vNext").addEventListener("click", function(){ step(1); });
   document.getElementById("vClose").addEventListener("click", function(){ dlg.close(); });
-  dlg.addEventListener("close", clearStage);
+  dlg.addEventListener("close", function(){ if(!dlg.open) clearStage(); });
   dlg.addEventListener("keydown", function(e){
     if(e.target && e.target.tagName === "VIDEO") return;
     if(e.key === "ArrowLeft") step(-1);
